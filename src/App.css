@@ -1,0 +1,89 @@
+/* Landing Page */
+.landing_page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #f5f5f5;
+    color: #111;
+    font-family: system-ui, sans-serif;
+}
+
+.landing_page h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.landing_page h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.landing_page button {
+    padding: 10px 32px;
+    font: inherit;
+    color: #fff;
+    background: #222;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.landing_page button:hover {
+    background: #444;
+}
+
+.landing_page button:focus-visible {
+    outline: 2px solid #0645ad;
+    outline-offset: 2px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background: #fff;
+    color: #111;
+    border-bottom: 1px solid #ddd;
+    font-family: system-ui, sans-serif;
+}
+
+.navbar .logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.navbar_container {
+    display: flex;
+    gap: 8px;
+}
+
+.navbar_container button {
+    display: flex;
+    padding: 8px;
+    font-size: 1.4rem;
+    color: #111;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.navbar_container button:hover {
+    background: #eee;
+}
+
+.navbar_container button:focus-visible {
+    outline: 2px solid #0645ad;
+    outline-offset: 2px;
+}
+
+/* App */

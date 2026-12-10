@@ -1,0 +1,47 @@
+import { useEffect, useState } from 'react';
+import './App.css'
+import { supabase } from './supabaseClient';
+import { fetchSession } from './hooks/session';
+import { createBrowserRouter, RouterProvider } from 'react-router';
+import Root from './rootElems/Root';
+import LandingPage from './pages/LandingPage';
+import LogIn from './pages/LogIn';
+import SignUp from './pages/SignUp';
+import { SessionContext } from './sessionContext';
+import Home from './pages/Home';
+
+const router = createBrowserRouter([
+  { path: "/", element: <LandingPage /> },
+  {
+    element: <Root />,
+    children: [
+      { path: "home", element: <Home /> }
+    ]
+  },
+
+  { path: "login", element: <LogIn /> },
+  { path: "signup", element: <SignUp /> },
+])
+
+function App() {
+  const [session, setSession] = useState("start");
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    fetchSession(setSession);
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  return (
+    <div>
+      <SessionContext.Provider value={session}>
+        <RouterProvider router={router} />
+      </SessionContext.Provider>
+    </div>
+  )
+}
+
+export default App
