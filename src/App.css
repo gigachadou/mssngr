@@ -86,4 +86,88 @@
     outline-offset: 2px;
 }
 
+/* Search Page */
+.search_page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 16px;
+    color: #111;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+}
+
+.search_page h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.search_page h3 {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.search_page h3:empty {
+    display: none;
+}
+
+.search_page input,
+.search_page_results {
+    width: 100%;
+    max-width: 360px;
+    box-sizing: border-box;
+}
+
+.search_page input {
+    padding: 10px;
+    font: inherit;
+    color: #111;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.search_page input:focus-visible {
+    outline: 2px solid #0645ad;
+    outline-offset: 2px;
+}
+
+.search_page_results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search_page_card {
+    padding: 12px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search_page_card button:hover:not(:disabled) {
+    background: #444;
+}
+
+.defaultBtn button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+.defaultBtn {
+    padding: 10px;
+    font: inherit;
+    color: #fff;
+    background: #222;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
 /* App */

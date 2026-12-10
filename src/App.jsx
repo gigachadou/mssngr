@@ -9,13 +9,15 @@ import LogIn from './pages/LogIn';
 import SignUp from './pages/SignUp';
 import { SessionContext } from './sessionContext';
 import Home from './pages/Home';
+import SearchPage from './pages/SearchPage';
 
 const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
   {
     element: <Root />,
     children: [
-      { path: "home", element: <Home /> }
+      { path: "home", element: <Home /> },
+      { path: "search", element: <SearchPage />}
     ]
   },
 

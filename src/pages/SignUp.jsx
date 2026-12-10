@@ -234,7 +234,7 @@ export default function SignUp() {
                         </select>
                     </label>
 
-                    <button className="authButton" type="submit" disabled={loading}>
+                    <button className="defaultBtn" type="submit" disabled={loading}>
                         {loading ? "Wait..." : "Sign up"}
                     </button>
 
