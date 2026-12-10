@@ -133,3 +133,106 @@
     outline: 2px solid #0645ad;
     outline-offset: 2px;
 }
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .authForm,
+    .signUpPage > div {
+        max-width: 400px;
+        padding: 26px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+    .signUpPage {
+        min-height: 100dvh;
+        padding: 16px 12px;
+        align-items: center;
+    }
+
+    .authForm,
+    .signUpPage > div {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 16px;
+        border-radius: 8px;
+    }
+
+    .authForm {
+        gap: 14px;
+    }
+
+    .authTitle {
+        font-size: 1.3rem;
+    }
+
+    .authForm h2:not(.authTitle) {
+        font-size: 0.85rem;
+    }
+
+    .authForm h3 {
+        font-size: 0.85rem;
+    }
+
+    .authLabel {
+        font-size: 0.85rem;
+    }
+
+    .authInput,
+    .authSelect {
+        padding: 11px 10px;
+        font-size: 16px;
+    }
+
+    .passwordField .authInput {
+        padding-right: 44px;
+    }
+
+    .passwordToggle {
+        padding: 10px;
+    }
+
+    .birthDateFields {
+        gap: 6px;
+    }
+
+    .birthDateInput {
+        flex: 1;
+    }
+
+    .birthDateYearInput {
+        flex: 1.5;
+    }
+
+    .authButton {
+        width: 100%;
+        padding: 11px;
+    }
+
+    .authForm a {
+        margin-top: -8px;
+    }
+}
+
+
+/* Small phones */
+@media (max-width: 380px) {
+    .signUpPage {
+        padding: 12px 8px;
+    }
+
+    .authForm,
+    .signUpPage > div {
+        padding: 18px 12px;
+    }
+
+    .authForm {
+        gap: 12px;
+    }
+
+    .birthDateFields {
+        gap: 4px;
+    }
+}
