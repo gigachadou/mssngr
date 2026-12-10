@@ -170,4 +170,43 @@
     cursor: pointer;
 }
 
+/* DMs Page */
+.dms_page {
+    max-width: 600px;
+    margin: 0 auto 0 0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: system-ui, sans-serif;
+}
+
+.dms_container {
+    border: 1px #22222237 solid;
+    border-radius: 13px;
+    padding: 10px 10px;
+}
+
+.dms_card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    color: #111;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.unread_badge {
+    min-width: 20px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    text-align: center;
+    color: #fff;
+    background: #222;
+    border-radius: 10px;
+}
+
 /* App */

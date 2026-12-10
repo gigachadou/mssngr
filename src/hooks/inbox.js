@@ -18,7 +18,7 @@ export const sendMessage = (friendId, content, replyToId = null) =>
 // Returns a cleanup function
 export const subscribeToInbox = (myId, onMessage) => {
     const channel = supabase
-        .channel("inbox")
+        .channel(`inbox-${crypto.randomUUID()}`)
         .on(
             "postgres_changes",
             { event: "INSERT", schema: "public", table: "messages", filter: `receiver_id=eq.${myId}` },
@@ -28,3 +28,11 @@ export const subscribeToInbox = (myId, onMessage) => {
 
     return () => supabase.removeChannel(channel);
 };
+
+
+export const markChatRead = (friendId) =>
+    supabase
+        .from("messages")
+        .update({ read_at: new Date().toISOString() })
+        .eq("sender_id", friendId)
+        .is("read_at", null);

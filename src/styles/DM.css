@@ -1,0 +1,127 @@
+.dm_page {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 58px); /* 58px = navbar */
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 16px 16px;
+    box-sizing: border-box;
+    color: #111;
+    font-family: system-ui, sans-serif;
+}
+
+.dm_header {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.dm_header a {
+    color: #0645ad;
+}
+
+.dm_messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+.dm_message {
+    align-self: flex-start;
+    max-width: 75%;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.dm_message.mine {
+    align-self: flex-end;
+    background: #eee;
+}
+
+.dm_message p {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.dm_message blockquote {
+    margin: 0 0 4px;
+    padding-left: 8px;
+    font-size: 0.8rem;
+    color: #555;
+    border-left: 2px solid #bbb;
+}
+
+.dm_message button,
+.dm_replying button {
+    padding: 0;
+    font-size: 0.75rem;
+    color: #555;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.dm_error {
+    margin: 0 0 8px;
+    color: #b00020;
+    font-size: 0.9rem;
+}
+
+.dm_replying {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.dm_replying span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dm_form {
+    display: flex;
+    gap: 8px;
+}
+
+.dm_form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    font: inherit;
+    color: #111;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.dm_form button {
+    padding: 10px 20px;
+    font: inherit;
+    color: #fff;
+    background: #222;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.dm_form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dm_page :focus-visible {
+    outline: 2px solid #0645ad;
+    outline-offset: 2px;
+}
