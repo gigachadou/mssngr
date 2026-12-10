@@ -209,4 +209,127 @@
     border-radius: 10px;
 }
 
-/* App */
+/* Tablets */
+@media (max-width: 1024px) {
+    /* Landing Page */
+    .landing_page {
+        padding: 24px;
+    }
+
+    .landing_page h1 {
+        font-size: 1.7rem;
+    }
+
+    /* Navbar */
+    .navbar {
+        padding: 10px 16px;
+    }
+
+    /* Search Page */
+    .search_page {
+        padding: 24px;
+    }
+
+    .search_page input,
+    .search_page_results {
+        max-width: 500px;
+    }
+
+    /* DMs Page */
+    .dms_page {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 20px 24px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+    /* Landing Page */
+    .landing_page {
+        gap: 14px;
+        padding: 20px 16px;
+    }
+
+    .landing_page h1 {
+        font-size: 1.5rem;
+    }
+
+    .landing_page h2 {
+        font-size: 0.95rem;
+    }
+
+    .landing_page button {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    /* Navbar */
+    .navbar {
+        padding: 8px 12px;
+    }
+
+    .navbar .logo {
+        font-size: 1.05rem;
+    }
+
+    .navbar_container {
+        gap: 4px;
+    }
+
+    .navbar_container button {
+        padding: 7px;
+        font-size: 1.25rem;
+    }
+
+    /* Search Page */
+    .search_page {
+        gap: 14px;
+        padding: 20px 12px;
+    }
+
+    .search_page h2 {
+        font-size: 1.1rem;
+    }
+
+    .search_page input,
+    .search_page_results {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .search_page_card {
+        padding: 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    /* DMs Page */
+    .dms_page {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 16px 12px;
+    }
+
+    .dms_container {
+        padding: 8px;
+    }
+
+    .dms_card {
+        padding: 10px;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .unread_badge {
+        min-width: 18px;
+        font-size: 0.7rem;
+    }
+
+    /* Default Buttons */
+    .defaultBtn {
+        padding: 10px 14px;
+    }
+}
