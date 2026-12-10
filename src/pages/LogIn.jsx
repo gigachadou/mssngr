@@ -84,7 +84,7 @@ export default function LogIn() {
                     </div>
                 </label>
                 <h4 style={{color: "red"}}>{error}</h4>
-                <button className="authButton" type="submit">
+                <button className="defaultBtn" type="submit">
                     Log In
                 </button>
 
