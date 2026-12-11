@@ -7,7 +7,7 @@ export const getNotifications = () =>
     .from("notifications")
     .select("id, type, is_read, created_at, actor:profiles!actor_id(id, full_name)")
     .order("created_at", { ascending: false })
-    .limit(20);
+    .limit(5);
 
 export const markAllRead = () =>
   supabase.from("notifications").update({ is_read: true }).eq("is_read", false);

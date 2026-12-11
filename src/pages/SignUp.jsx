@@ -7,10 +7,10 @@ import { Link } from "react-router";
 export default function SignUp() {
     const [form, setForm] = useState({
         full_name: "",
+        username: "",
         email: "",
         password: "",
         password_repeated: "",
-        birth_date: "",
         preferred_language: "English"
     });
     const [birthDateParts, setBirthDateParts] = useState({
@@ -27,56 +27,17 @@ export default function SignUp() {
         setError("");
         const { name, value } = e.target;
 
-        if (["birth_day", "birth_month", "birth_year"].includes(name)) {
-            const key = name.replace("birth_", "");
-            const nextBirthDateParts = {
-                ...birthDateParts,
-                [key]: value
-            };
-
-            const { day, month, year } = nextBirthDateParts;
-            let birthDate = "";
-
-            if (day && month && year) {
-                const paddedDay = day.padStart(2, "0");
-                const paddedMonth = month.padStart(2, "0");
-                const candidate = `${year}-${paddedMonth}-${paddedDay}`;
-                const parsedDate = new Date(`${candidate}T00:00:00`);
-
-                if (
-                    !Number.isNaN(parsedDate.getTime()) &&
-                    parsedDate.getFullYear() === Number(year) &&
-                    parsedDate.getMonth() + 1 === Number(month) &&
-                    parsedDate.getDate() === Number(day)
-                ) {
-                    birthDate = candidate;
-                }
-            }
-
-            setBirthDateParts(nextBirthDateParts);
-            setForm(prev => ({
-                ...prev,
-                birth_date: birthDate
-            }));
-            return;
-        }
-
         setForm(prev => ({
             ...prev,
             [name]: value
         }));
     };
-    console.log(form.birth_date)
+
     async function handleSubmit(e) {
         e.preventDefault();
         setLoading(true);
         try {
             if (form.password !== form.password_repeated) throw new Error("Enter the same password twice!");
-            if (!form.birth_date) throw new Error("Enter a valid birth date.");
-
-            // Check if birth date is valid
-            const birth = new Date(form.birth_date);
-            if (birth > new Date()) throw new Error("You can't be that young, can you?");
 
             // sending to server
             const { data, error: signUpError } = await supabase.auth.signUp({
@@ -86,7 +47,7 @@ export default function SignUp() {
                     emailRedirectTo: `${window.location.origin}/home`,
                     data: {
                         full_name: form.full_name,
-                        birth_date: form.birth_date,
+                        username: form.username,
                         preferred_language: form.preferred_language,
                     }
                 }
@@ -118,6 +79,19 @@ export default function SignUp() {
                             value={form.full_name}
                             onChange={handleChange}
                             placeholder="Someone Someone'vich"
+                            required
+                        />
+                    </label>
+
+                    <label className="authLabel">
+                        Username
+                        <input
+                            className="authInput"
+                            type="text"
+                            name="username"
+                            value={form.username}
+                            onChange={handleChange}
+                            placeholder="A Unique Username"
                             required
                         />
                     </label>
@@ -180,45 +154,6 @@ export default function SignUp() {
                             >
                                 {passwordVisible ? <AiFillEyeInvisible style={{ color: "black" }} /> : <AiFillEye style={{ color: "black" }} />}
                             </button>
-                        </div>
-                    </label>
-
-                    <label className="authLabel">
-                        Birth date {"(there is no restrictions for age my love, enter your true birth date)"}
-                        <div className="birthDateFields">
-                            <input
-                                className="authInput birthDateInput"
-                                type="number"
-                                name="birth_day"
-                                value={birthDateParts.day}
-                                onChange={handleChange}
-                                placeholder="DD"
-                                min="1"
-                                max="31"
-                                required
-                            />
-                            <input
-                                className="authInput birthDateInput"
-                                type="number"
-                                name="birth_month"
-                                value={birthDateParts.month}
-                                onChange={handleChange}
-                                placeholder="MM"
-                                min="1"
-                                max="12"
-                                required
-                            />
-                            <input
-                                className="authInput birthDateInput birthDateYearInput"
-                                type="number"
-                                name="birth_year"
-                                value={birthDateParts.year}
-                                onChange={handleChange}
-                                placeholder="YYYY"
-                                min="1900"
-                                max={new Date().getFullYear()}
-                                required
-                            />
                         </div>
                     </label>
 
