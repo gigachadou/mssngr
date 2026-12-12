@@ -12,9 +12,9 @@ import Home from './pages/Home';
 import SearchPage from './pages/SearchPage';
 import DMsPage from './pages/DMsPage';
 import DM from './pages/DM';
-import { getUserByUsername } from './hooks/api';
 import ProfilePage from './pages/ProfilePage';
 import SelfProfile from './pages/SelfProfile';
+import AddPost from './pages/AddPost';
 
 const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
@@ -29,7 +29,8 @@ const router = createBrowserRouter([
         path: '/u/:username',
         element: <ProfilePage />,
       },
-      { path: "profile", element: <SelfProfile /> }
+      { path: "profile", element: <SelfProfile /> },
+      { path: "addPost", element: <AddPost />}
     ]
   },
 

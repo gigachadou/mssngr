@@ -12,7 +12,7 @@ export default function Navbar() {
                 <button onClick={() => navigate("home")}><HiOutlineHome /></button>
                 <button onClick={() => navigate("dms")}><CgMail /></button>
                 <button onClick={() => navigate("search")}><BiSearch /></button>
-                <button><BiPlus /></button>
+                <button onClick={() => navigate("addPost")}><BiPlus /></button>
                 <button><CgProfile /></button>
             </div>
         </div>
