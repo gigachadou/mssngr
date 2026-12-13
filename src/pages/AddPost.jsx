@@ -23,6 +23,12 @@ export default function AddPost() {
             return;
         }
 
+        if (!header) {
+            setStatus(null);
+            setError("Header can not be blank");
+            return;
+        }
+
         setStatus("loading");
 
         try {
@@ -44,7 +50,7 @@ export default function AddPost() {
             <div className="add_post_container">
                 <h1>Make a new Post</h1>
                 {error && <h4 style={{backgroundColor: "red", color: "white"}}>{error}</h4>}
-                <input type="text" ref={headerRef} placeholder="Title" maxLength={100}/>
+                <input type="text" ref={headerRef} placeholder="Header" maxLength={100}/>
                 <textarea ref={textRef} rows="14" placeholder="Tell your friends what is up..." maxLength={5000} />
                 {status && <h4 style={{backgroundColor: "green", color: "white"}}>{status === "loading" ? "Loading..." : "Posted Successfully!"}</h4>}
                 <button className="defaultBtn" disabled={status === "loading"} onClick={handlePost}>
