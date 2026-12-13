@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { searchUsers } from "../hooks/search";
 import { acceptRequest, removeFriend, sendRequest } from "../hooks/friendship";
+import { Link } from "react-router";
 
 export default function SearchPage() {
     const [query, setQuery] = useState("");
@@ -16,12 +17,13 @@ export default function SearchPage() {
         }
 
         const timer = setTimeout(async () => {
-            const { data, error } = await searchUsers(query);
+            const { data, error } = await searchUsers(query.trim());
             if (error) {
                 setError(error.message);
                 setList([]);
             } else {
                 setList(data);
+                console.log(data);
             }
         }, 800);
 
@@ -40,7 +42,7 @@ export default function SearchPage() {
         }
 
         setList((prev) =>
-            prev.map((u) => (u.id === friendId ? { ...u, relation: "requested" } : u))
+            prev.map((u) => (u.id === friendId ? { ...u, relationship: "requested" } : u))
         );
     };
 
@@ -54,7 +56,7 @@ export default function SearchPage() {
         }
 
         setList((prev) =>
-            prev.map((u) => (u.id === friendId ? { ...u, relation: "none" } : u))
+            prev.map((u) => (u.id === friendId ? { ...u, relationship: "none" } : u))
         );
     };
 
@@ -68,7 +70,7 @@ export default function SearchPage() {
         }
 
         setList((prev) =>
-            prev.map((u) => (u.id === friendId ? { ...u, relation: "friends" } : u))
+            prev.map((u) => (u.id === friendId ? { ...u, relationship: "friends" } : u))
         );
     };
 
@@ -80,15 +82,21 @@ export default function SearchPage() {
             {!list ? <div></div> :
                 <div className="search_page_results">
                     {list.map((user) => {
+                        console.log(user);
                         return (
                             <div className="search_page_card" key={user.id}>
-                                <div>{user.full_name}</div>
-                                {user.relation === "none" && <button onClick={(e) => handleAdd(e, user.id)} className="defaultBtn">Request</button>}
-                                {user.relation === "received" && <button className="defaultBtn" onClick={(e) => handleAccept(e, user.id)}>Accept</button>}
-                                {user.relation === "requested" && (
+                                <div>
+                                    <Link to={`/u/${user.username}`} style={{ all: "unset" }}>
+                                        <strong>{user.username}</strong>
+                                        <div>{user.full_name}</div>
+                                    </Link>
+                                </div>
+                                {user.relationship === "none" && <button onClick={(e) => handleAdd(e, user.id)} className="defaultBtn">Request</button>}
+                                {user.relationship === "received" && <button className="defaultBtn" onClick={(e) => handleAccept(e, user.id)}>Accept</button>}
+                                {user.relationship === "requested" && (
                                     <button className="defaultBtn" onClick={(e) => handleRemove(e, user.id)}>Cancel request</button>
                                 )}
-                                {user.relation === "friends" && (
+                                {user.relationship === "friends" && (
                                     <button className="defaultBtn" onClick={(e) => {
                                         if (window.confirm(`Remove ${user.full_name}?`)) handleRemove(e, user.id);
                                     }}>

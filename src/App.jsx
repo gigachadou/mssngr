@@ -12,6 +12,9 @@ import Home from './pages/Home';
 import SearchPage from './pages/SearchPage';
 import DMsPage from './pages/DMsPage';
 import DM from './pages/DM';
+import ProfilePage from './pages/ProfilePage';
+import SelfProfile from './pages/SelfProfile';
+import AddPost from './pages/AddPost';
 
 const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
@@ -19,9 +22,15 @@ const router = createBrowserRouter([
     element: <Root />,
     children: [
       { path: "home", element: <Home /> },
-      { path: "search", element: <SearchPage />},
-      { path: "dms", element: <DMsPage />},
-      { path: "dms/:friendId", element: <DM />}
+      { path: "search", element: <SearchPage /> },
+      { path: "dms", element: <DMsPage /> },
+      { path: "dms/:friendId", element: <DM /> },
+      {
+        path: '/u/:username',
+        element: <ProfilePage />,
+      },
+      { path: "profile", element: <SelfProfile /> },
+      { path: "addPost", element: <AddPost />}
     ]
   },
 

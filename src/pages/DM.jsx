@@ -18,6 +18,7 @@ export default function DM() {
 
 function Chat({ friendId }) {
     const [friendName, setFriendName] = useState("");
+    const [friendUsername, setFriendUsername] = useState("");
     const [messages, setMessages] = useState([]);
     const [text, setText] = useState("");
     const [replyingTo, setReplyingTo] = useState(null);
@@ -46,7 +47,7 @@ function Chat({ friendId }) {
             });
 
             const [profile, chat] = await Promise.all([
-                supabase.from("profiles").select("full_name").eq("id", friendId).single(),
+                supabase.from("profiles").select("full_name, username").eq("id", friendId).single(),
                 loadChat(friendId),
             ]);
             if (!active) return;
@@ -56,6 +57,7 @@ function Chat({ friendId }) {
             }
 
             setFriendName(profile.data.full_name);
+            setFriendUsername(profile.data.username);
             setMessages((prev) => merge(prev, chat.data));
             markRead();
         };
@@ -96,7 +98,8 @@ function Chat({ friendId }) {
         <div className="dm_page">
             <header className="dm_header">
                 <Link to="/dms">← Back</Link>
-                <strong>{friendName}</strong>
+                <Link to={`/u/${friendUsername}`} style={{all: "unset"}}><strong>{friendUsername}</strong></Link>
+                {friendName}
             </header>
 
             <div className="dm_messages">
@@ -107,7 +110,7 @@ function Chat({ friendId }) {
                     return (
                         <div key={msg.id} className={mine ? "dm_message mine" : "dm_message"}>
                             {msg.reply_to_id && (
-                                <blockquote>{original?.content ?? "Older message"}</blockquote>
+                                <blockquote>{original?.content ?? "< Older message >"}</blockquote>
                             )}
                             <p>{msg.content}</p>
                             <button type="button" onClick={() => setReplyingTo(msg)}>
