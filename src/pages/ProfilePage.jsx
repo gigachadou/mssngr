@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { getUserByUsername } from "../hooks/api";
+import { getUserPosts } from "../hooks/post";
+import PostCard from "../components/PostCard";
 
 export default function ProfilePage() {
     const { username } = useParams();
@@ -40,6 +42,30 @@ export default function ProfilePage() {
             ignore = true;
         };
     }, [username]);
+
+    const [posts, setPosts] = useState([]);
+    const [loadingPosts, setLoadingPosts] = useState(false);
+    const [hasMore, setHasMore] = useState(true);
+
+    const loadPosts = async () => {
+        if (loadingPosts || !hasMore) return;
+
+        setLoadingPosts(true);
+
+        const lastPost = posts[posts.length - 1];
+
+        const { data, error } = await getUserPosts(user.id, 10, lastPost);
+
+        if (error) {
+            console.error(error);
+            setLoadingPosts(false);
+            return;
+        }
+
+        setPosts(prev => [...prev, ...data]);
+        setHasMore(data.length === 10);
+        setLoadingPosts(false);
+    };
 
     const navigate = useNavigate();
 
@@ -122,6 +148,19 @@ export default function ProfilePage() {
                     </>}
                 </>
             }
+            <div className="home_posts_container">
+                <div className="home_posts">
+                    <h3>Posts:</h3>
+                    {!posts.length ? <div></div> :
+                        posts.map((post) => {
+                            return <PostCard key={post.id} post={post} />
+                        })
+                    }
+                </div>
+                <button onClick={loadPosts} disabled={loadingPosts || !hasMore}>
+                    {loadingPosts ? "Loading..." : hasMore ? "Load more" : "No more posts"}
+                </button>
+            </div>
         </div>
     )
 }
