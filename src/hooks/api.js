@@ -12,3 +12,10 @@ export const getUserByUsername = async (username) =>
     await supabase.rpc("get_user_by_username", {
         p_username: username
     });
+
+export const getUserById = async (userId) =>
+    await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", userId)
+        .single();
